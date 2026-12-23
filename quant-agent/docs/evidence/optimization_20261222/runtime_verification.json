@@ -1,0 +1,55 @@
+{
+  "checked_at": "2026-12-23T06:41:26.591032+00:00",
+  "program_is_project_venv": true,
+  "startup_mode": "interactive",
+  "launchagent_status": "not_enabled_dyld_executable_open_blocked",
+  "/health/live_unauthenticated": {
+    "http_status": 200
+  },
+  "/research/price-only/latest_unauthenticated": {
+    "http_status": 401
+  },
+  "/dashboard_unauthenticated": {
+    "http_status": 303
+  },
+  "/research/price-only/latest": {
+    "http_status": 200,
+    "status": "blocked",
+    "execution_allowed": false
+  },
+  "/health/ready": {
+    "http_status": 503,
+    "status": "not_ready",
+    "ready": false,
+    "trading_ready": false
+  },
+  "/execution/kill-switch": {
+    "http_status": 200,
+    "enabled": true
+  },
+  "/execution/autopilot-policy": {
+    "http_status": 200,
+    "enabled": false,
+    "auto_execute_approved": false,
+    "auto_execution_mode": "paper"
+  },
+  "/execution/paper-shadow-readiness": {
+    "http_status": 200,
+    "observed_trading_days": 0,
+    "passed": false
+  },
+  "/dashboard": {
+    "http_status": 200
+  },
+  "worker_loaded": false,
+  "preflight": {
+    "status": "blocked",
+    "failures": [
+      "point_in_time_universe",
+      "point_in_time_fundamentals",
+      "point_in_time_events",
+      "point_in_time_earnings",
+      "point_in_time_validation_report"
+    ]
+  }
+}

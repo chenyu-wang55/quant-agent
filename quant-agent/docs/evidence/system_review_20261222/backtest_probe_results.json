@@ -1,0 +1,41 @@
+{
+  "execution_method": "original_source_AST_with_synthetic_interface_fixtures_not_full_test_suite",
+  "unreachable_fill": {
+    "entry_zone": [
+      100,
+      110
+    ],
+    "bar_low": 98,
+    "bar_high": 101,
+    "returned_raw_fill": 105.0,
+    "outside_bar_range": true
+  },
+  "duplicate_final_dividend": {
+    "shares": 10,
+    "dividend_per_share": 1,
+    "expected_final_cash": 1010,
+    "actual_final_cash": 1020.0,
+    "reported_dividends": 20.0
+  },
+  "duplicate_final_split": {
+    "shares_before_split": 10,
+    "split_factor": 2,
+    "correct_shares_after_split": 20,
+    "actual_sold_shares": 40.0,
+    "expected_final_cash": 2000,
+    "actual_final_cash": 4000.0
+  },
+  "partial_exit_stops_processing_interval": {
+    "days_with_stop_trigger": 3,
+    "daily_capacity_units": 1,
+    "actual_sell_legs": 1,
+    "remaining_units": 9.0,
+    "processed_through": "2026-10-06T20:00:00+00:00",
+    "requested_through": "2026-10-08T20:00:00+00:00"
+  },
+  "sparse_drawdown": {
+    "daily_drawdown": 0.5,
+    "rebalance_sampled_drawdown": 0.0,
+    "note": "synthetic path, original metric methods; production engine only appends rebalance points"
+  }
+}

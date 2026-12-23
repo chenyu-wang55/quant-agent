@@ -1,0 +1,51 @@
+{
+  "checked_at": "2026-12-23T06:49:44.859616+00:00",
+  "base_commit": "f9a8d1577d685f433448a11347917f7e17d78243",
+  "branch": "codex/reliability-20261222",
+  "python_version": "3.13.18",
+  "strict_tests_passed": 342,
+  "strict_tests_seconds": 28.59,
+  "new_tests_since_baseline": 32,
+  "daily_accounting_publication_coverage_percent": 94.00630914826499,
+  "ruff": "passed",
+  "mypy": "passed",
+  "mypy_source_files": 49,
+  "core_size_files": 18,
+  "core_size_limit": 850,
+  "pip_check": "passed",
+  "requirements_lock_sha256": "fbb2cf7ec062b521e397e99abb1358d5ab338e55051e3d9317b7accc05494da6",
+  "dependency_audit": {
+    "audited_packages": 68,
+    "known_findings_before": 6,
+    "known_findings_after": 0
+  },
+  "updated_dependencies": {
+    "certifi": "2026.10.18",
+    "opentelemetry-api": "1.45.2",
+    "soupsieve": "4.0"
+  },
+  "real_price_research_status": "blocked_personal_free_data_key_missing",
+  "real_research_completed": false,
+  "execution_allowed": false,
+  "database_migration_performed": false,
+  "worker_started": false,
+  "api_startup": "authenticated_interactive",
+  "login_autostart": "blocked_host_loader_reading_project_executable",
+  "cases": [
+    "reachable_fills",
+    "corporate_actions_once",
+    "residual_market_exits",
+    "daily_drawdown",
+    "same_session_stop_ordering",
+    "entry_after_decision",
+    "exchange_session_expiry",
+    "ledger_cash_and_cost_reconciliation",
+    "benchmark_missing_rejected",
+    "daily_bar_publication_time",
+    "process_lock_exclusion",
+    "interrupted_writer_detection",
+    "atomic_immutable_publication",
+    "calendar_aware_freshness",
+    "runtime_rollback_and_console_script_recovery"
+  ]
+}

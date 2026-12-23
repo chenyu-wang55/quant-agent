@@ -272,7 +272,9 @@ def test_partial_exits_allocate_dividends_once_across_remaining_shares() -> None
     assert positions == {}
     assert final_trades[0]["dividends"] == pytest.approx(5)
     assert sum(trade["dividends"] for trade in first_trades + final_trades) == pytest.approx(10)
-    assert cash == pytest.approx(910)
+    # The residual of an already-triggered market exit fills at the next open.
+    assert final_trades[0]["reason"] == "stop_residual"
+    assert cash == pytest.approx(960)
 
 
 def test_confidence_calibration_reports_brier_score_and_ece() -> None:

@@ -99,6 +99,7 @@ def rank_prices(dataset: PriceDataset, config: PriceResearchConfig, decision_at:
             "eligible": eligible, "reasons": reasons, "target_weight": 0.0,
             "reference_stop": max(0, closes[-1] - 1.5 * atr), "reference_target": closes[-1] + 3 * atr,
             "execution_allowed": False, "calibrated_probability": None,
+            "score_kind": "fixed_rule_score_not_probability",
         })
     candidates.sort(key=lambda row: (-row["rule_score"], row["ticker"]))
     sector_weights: dict[str, float] = {}

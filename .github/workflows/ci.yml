@@ -99,6 +99,21 @@ jobs:
           --cov=services.research.price_only
           --cov-report=term-missing
           --cov-fail-under=80
+      - name: Enforce daily accounting and publication coverage
+        if: matrix.python-version == '3.13'
+        run: >-
+          pytest -q tests/unit/test_backtest_engine.py tests/unit/test_backtest_daily_accounting.py
+          tests/unit/test_price_publication.py tests/unit/test_yfinance_provider.py
+          -W error::ResourceWarning
+          -W error::pytest.PytestUnraisableExceptionWarning
+          --cov=services.research.backtest_engine
+          --cov=services.research.backtest_execution
+          --cov=services.research.backtest_metrics
+          --cov=services.research.price_publication
+          --cov=services.research.price_schedule
+          --cov=services.ingestion.daily_bar_time
+          --cov-report=term-missing
+          --cov-fail-under=80
 
   dependency-audit:
     runs-on: ubuntu-latest

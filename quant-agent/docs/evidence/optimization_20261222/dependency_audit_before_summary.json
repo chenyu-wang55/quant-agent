@@ -1,0 +1,56 @@
+[
+  {
+    "name": "certifi",
+    "version": "2026.6.17",
+    "vulnerabilities": [
+      {
+        "id": "PYSEC-2026-4320",
+        "fix_versions": [
+          "2026.10.18"
+        ]
+      },
+      {
+        "id": "PYSEC-2026-4320",
+        "fix_versions": [
+          "2026.10.18"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "opentelemetry-api",
+    "version": "1.45.1",
+    "vulnerabilities": [
+      {
+        "id": "CVE-2026-126360",
+        "fix_versions": [
+          "1.45.2"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "soupsieve",
+    "version": "2.10",
+    "vulnerabilities": [
+      {
+        "id": "CVE-2026-126190",
+        "fix_versions": [
+          "4.0.0"
+        ]
+      },
+      {
+        "id": "CVE-2026-126193",
+        "fix_versions": [
+          "3.0.2"
+        ]
+      },
+      {
+        "id": "CVE-2026-126191",
+        "fix_versions": [
+          "3.0.2"
+        ]
+      }
+    ]
+  }
+]

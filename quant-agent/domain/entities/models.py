@@ -665,11 +665,12 @@ class PositionState(BaseModel):
 
 
 class BacktestRunRequest(BaseModel):
+    model_config = ConfigDict(allow_inf_nan=False)
     run_name: str = "baseline_backtest"
     start_date: datetime
     end_date: datetime
     benchmark: str = "SPY"
-    top_n: int = 10
+    top_n: int = Field(default=10, ge=1, le=500)
     rebalance_frequency: str = "monthly"
     transaction_cost_bps: float = 10.0
     slippage_bps: float = 5.0
@@ -686,12 +687,16 @@ class BacktestRunRequest(BaseModel):
 
     @model_validator(mode="after")
     def validate_backtest_split(self) -> "BacktestRunRequest":
+        if self.start_date.tzinfo is None or self.end_date.tzinfo is None:
+            raise ValueError("backtest dates require explicit timezones")
+        if self.rebalance_frequency.strip().lower() not in {"daily", "weekly", "biweekly", "monthly"}:
+            raise ValueError("unsupported rebalance frequency")
         if self.end_date <= self.start_date:
             raise ValueError("end_date must be after start_date")
         if self.train_fraction + self.validation_fraction >= 1.0:
             raise ValueError("train_fraction + validation_fraction must be below 1.0")
-        if self.transaction_cost_bps < 0 or self.slippage_bps < 0:
-            raise ValueError("transaction costs and slippage must be non-negative")
+        if not 0 <= self.transaction_cost_bps < 10_000 or not 0 <= self.slippage_bps < 10_000:
+            raise ValueError("transaction costs and slippage must be between 0 and 10000 bps")
         return self
 
 
