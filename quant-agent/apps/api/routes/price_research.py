@@ -6,8 +6,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from fastapi import APIRouter, HTTPException
+from fastapi.responses import Response
 
-from services.research.price_data import digest
+from services.research.codex_analysis import latest_analysis
+from services.research.price_data import REAL_PRICE_SOURCES, digest
 from services.research.price_publication import RUN_ID, writer_active
 from services.research.price_schedule import freshness
 
@@ -54,7 +56,7 @@ def latest_price_research() -> dict:
         if not isinstance(result, dict) or not isinstance(result.get("production_acceptance"), dict):
             raise ValueError("invalid research report structure")
         if (result.get("schema_version") != 1 or result.get("status") != "completed_research"
-                or result.get("source_kind") != "real_twelvedata" or result.get("execution_allowed") is not False
+                or result.get("source_kind") not in REAL_PRICE_SOURCES or result.get("execution_allowed") is not False
                 or result.get("production_acceptance", {}).get("passed") is not False):
             raise ValueError("ineligible research report")
         expected = "price_study_" + digest({key: value for key, value in result.items() if key != "run_id"})[:24]
@@ -70,3 +72,41 @@ def latest_price_research() -> dict:
         return {**result, "freshness": timing}
     except (ValueError, OSError, TypeError, KeyError) as exc:
         raise HTTPException(status_code=503, detail="price research report is invalid") from exc
+
+
+@router.get("/research/price-only/analysis")
+def price_codex_analysis() -> dict:
+    study = latest_price_research()
+    report = study.get("historical_report", study)
+    if report.get("status") != "completed_research":
+        return {"status": "awaiting_real_research", "research_status": study["status"], "execution_allowed": False}
+    report = {key: value for key, value in report.items() if key != "freshness"}
+    try:
+        result = latest_analysis(_LATEST.parent, report)
+        return {**result, "research_status": study["status"]}
+    except (ValueError, OSError, TypeError, KeyError) as exc:
+        raise HTTPException(status_code=503, detail="Codex analysis integrity check failed") from exc
+
+
+@router.get("/research/price-only/files/{filename}")
+def price_research_file(filename: str) -> Response:
+    if filename not in {"report.json", "report.md", "trades.csv", "equity.csv"}:
+        raise HTTPException(status_code=404, detail="unknown research file")
+    study = latest_price_research()
+    report = study.get("historical_report", study)
+    if report.get("status") != "completed_research":
+        raise HTTPException(status_code=409, detail="no complete research run available")
+    directory = _LATEST.parent / "runs" / report["run_id"]
+    try:
+        path = directory / filename
+        manifest_path = directory / "manifest.json"
+        if directory.is_symlink() or path.is_symlink() or manifest_path.is_symlink():
+            raise ValueError("unsafe archive")
+        raw = path.read_bytes()
+        info = json.loads(manifest_path.read_bytes())[filename]
+        if len(raw) != info["bytes"] or hashlib.sha256(raw).hexdigest() != info["sha256"]:
+            raise ValueError("archive hash mismatch")
+        return Response(content=raw, media_type="application/octet-stream",
+                        headers={"Content-Disposition": f'attachment; filename="{filename}"'})
+    except (ValueError, OSError, TypeError, KeyError) as exc:
+        raise HTTPException(status_code=503, detail="research archive integrity check failed") from exc

@@ -9,10 +9,14 @@ PRD-aligned quant research and trading recommendation platform.
 These archives preserve missing-data blockers and do not qualify as production PIT inputs.
 See the [implementation and actual source-access results](docs/optimization_progress_2026-10-12.md).
 
-An independent [explicit-pool daily-price study](docs/price_research.md) provides free Basic-plan
-price collection, frozen technical stock selection and cost-aware backtests. Real completion
-requires the owner's personal data key and complete dated inputs; it never authorizes trading.
-See the [implementation evidence and outstanding real-data dependency](docs/price_research_delivery_2026-10-13.md).
+An independent [explicit-pool daily-price study](docs/price_research.md) provides free native Yahoo or Twelve Basic-plan
+price collection, frozen technical stock selection, cost-aware backtests and local Codex analysis.
+The [December real-data evidence](docs/evidence/real_research_20261223/acceptance.json) covers 20 stocks
+plus SPY through 2026-12-21 with a byte-identical offline replay and a completed Codex interpretation.
+Yahoo needs no key. Its incomplete 2026-12-22 bar is rejected, so the dashboard labels the current
+archive as historical. Open `/dashboard/price-research` after starting the authenticated local API.
+Run `scripts/run_price_research.py --current --source yahoo --analyze` with the project Python to refresh.
+These studies never authorize trading and retain explicit selection/survivorship limitations.
 The [December reliability update](docs/optimization_progress_2026-12-22.md) adds daily portfolio accounting,
 safe report publication and a [runtime recovery guide](docs/runtime_recovery.md).
 

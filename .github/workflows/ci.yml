@@ -91,10 +91,13 @@ jobs:
       - name: Enforce daily price study coverage
         if: matrix.python-version == '3.13'
         run: >-
-          pytest -q tests/unit/test_price_research.py
+          pytest -q tests/unit/test_price_research.py tests/unit/test_yahoo_research.py
+          tests/unit/test_codex_research.py
           -W error::ResourceWarning
           -W error::pytest.PytestUnraisableExceptionWarning
           --cov=services.ingestion.twelve_prices
+          --cov=services.ingestion.yahoo_prices
+          --cov=services.research.codex_analysis
           --cov=services.research.price_data
           --cov=services.research.price_only
           --cov-report=term-missing

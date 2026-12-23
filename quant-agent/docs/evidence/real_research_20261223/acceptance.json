@@ -1,0 +1,392 @@
+{
+  "checked_at": "2026-12-23T13:32:22.489484+00:00",
+  "scope": "explicit_20_stock_daily_research_no_execution",
+  "source_kind": "real_yahoo",
+  "source_endpoint": "https://query1.finance.yahoo.com/v8/finance/chart/",
+  "real_data": true,
+  "data_start": "2015-01-01",
+  "data_end": "2026-12-21",
+  "symbols": [
+    "AAPL",
+    "AMD",
+    "AMZN",
+    "AVGO",
+    "BAC",
+    "COST",
+    "CRM",
+    "CVX",
+    "GOOGL",
+    "JNJ",
+    "JPM",
+    "MA",
+    "META",
+    "MSFT",
+    "NVDA",
+    "ORCL",
+    "PG",
+    "SPY",
+    "UNH",
+    "V",
+    "XOM"
+  ],
+  "bars_per_symbol": {
+    "AAPL": 3010,
+    "AMD": 3010,
+    "AMZN": 3010,
+    "AVGO": 3010,
+    "BAC": 3010,
+    "COST": 3010,
+    "CRM": 3010,
+    "CVX": 3010,
+    "GOOGL": 3010,
+    "JNJ": 3010,
+    "JPM": 3010,
+    "MA": 3010,
+    "META": 3010,
+    "MSFT": 3010,
+    "NVDA": 3010,
+    "ORCL": 3010,
+    "PG": 3010,
+    "SPY": 3010,
+    "UNH": 3010,
+    "V": 3010,
+    "XOM": 3010
+  },
+  "dataset_fingerprint": "39aa879a8dbadd5b652db531b4eb99efc5b46267ce178e6c48ef969fbc4f8ff2",
+  "strategy_config_id": "7871c43e3a8270283092ae48de153ff54024a0eac4027a2a5a30b1cc57641607",
+  "run_id": "price_study_51ffe0feddba07719ddc2299",
+  "backtest_start": "2016-01-04",
+  "backtest_end": "2025-12-31",
+  "backtest_sessions": 2514,
+  "trade_legs": 3582,
+  "backtest_strategy": {
+    "annualized_return": 0.10813952369794211,
+    "annualized_volatility": 0.11503487615471458,
+    "final_equity": 278536.86141682195,
+    "max_drawdown": 0.16811211381247787,
+    "sharpe_zero_risk_free": 0.9504053180010422,
+    "total_return": 1.7853686141682195
+  },
+  "backtest_benchmark": {
+    "annualized_return": 0.14910989682297626,
+    "annualized_volatility": 0.18004436573303967,
+    "final_equity": 400109.13830050867,
+    "max_drawdown": 0.33717279722260424,
+    "sharpe_zero_risk_free": 0.8624253464552408,
+    "total_return": 3.001091383005087
+  },
+  "segments": {
+    "development": {
+      "benchmark": {
+        "annualized_return": 0.13381381229112743,
+        "annualized_volatility": 0.18392167255762915,
+        "final_equity": 272563.81836776575,
+        "max_drawdown": 0.33717279722260424,
+        "sharpe_zero_risk_free": 0.7753653005645438,
+        "total_return": 1.7256381836776575
+      },
+      "sessions": 2012,
+      "strategy": {
+        "annualized_return": 0.11013895701944576,
+        "annualized_volatility": 0.11406028242641157,
+        "final_equity": 230302.40341488353,
+        "max_drawdown": 0.16811211381247787,
+        "sharpe_zero_risk_free": 0.973400562055585,
+        "total_return": 1.3030240341488355
+      }
+    },
+    "holdout": {
+      "benchmark": {
+        "annualized_return": 0.17694552991309154,
+        "annualized_volatility": 0.19493606252787124,
+        "final_equity": 400109.13830050867,
+        "max_drawdown": 0.1875523530942761,
+        "sharpe_zero_risk_free": 0.9320429153789271,
+        "total_return": 0.17542468032510605
+      },
+      "sessions": 250,
+      "strategy": {
+        "annualized_return": 0.04147666894692481,
+        "annualized_volatility": 0.09221315090886875,
+        "final_equity": 278536.86141682195,
+        "max_drawdown": 0.07258086493306923,
+        "sharpe_zero_risk_free": 0.4867537354963665,
+        "total_return": 0.041140809030164815
+      }
+    },
+    "validation": {
+      "benchmark": {
+        "annualized_return": 0.24886490249167648,
+        "annualized_volatility": 0.125689694207611,
+        "final_equity": 340395.3864486188,
+        "max_drawdown": 0.08405611027415694,
+        "sharpe_zero_risk_free": 1.831623163156008,
+        "total_return": 0.24886490249167648
+      },
+      "sessions": 252,
+      "strategy": {
+        "annualized_return": 0.16164850475908055,
+        "annualized_volatility": 0.14068681527587276,
+        "final_equity": 267530.442569322,
+        "max_drawdown": 0.08687352143892998,
+        "sharpe_zero_risk_free": 1.1352677556834045,
+        "total_return": 0.16164850475908055
+      }
+    }
+  },
+  "cost_stress": {
+    "1.5": {
+      "benchmark": {
+        "annualized_return": 0.14893713133577924,
+        "annualized_volatility": 0.18004840150905463,
+        "final_equity": 399509.4223559749,
+        "max_drawdown": 0.3371727972226043,
+        "sharpe_zero_risk_free": 0.8615744728525813,
+        "total_return": 2.995094223559749
+      },
+      "segments": {
+        "development": {
+          "benchmark": {
+            "annualized_return": 0.13370751022835603,
+            "annualized_volatility": 0.18392156970256052,
+            "final_equity": 272359.8544228659,
+            "max_drawdown": 0.3371727972226043,
+            "sharpe_zero_risk_free": 0.7748555573874212,
+            "total_return": 1.723598544228659
+          },
+          "sessions": 2012,
+          "strategy": {
+            "annualized_return": 0.09907861866596068,
+            "annualized_volatility": 0.11411341291961691,
+            "final_equity": 212607.61897334142,
+            "max_drawdown": 0.1690499783567349,
+            "sharpe_zero_risk_free": 0.8852229476681075,
+            "total_return": 1.1260761897334142
+          }
+        },
+        "holdout": {
+          "benchmark": {
+            "annualized_return": 0.17605442510925795,
+            "annualized_volatility": 0.19497466731251809,
+            "final_equity": 399509.4223559749,
+            "max_drawdown": 0.18755235309427595,
+            "sharpe_zero_risk_free": 0.928009672455014,
+            "total_return": 0.17454178747558768
+          },
+          "sessions": 250,
+          "strategy": {
+            "annualized_return": 0.03276853862846396,
+            "annualized_volatility": 0.09214220786692807,
+            "final_equity": 252096.8328585241,
+            "max_drawdown": 0.07462770228676796,
+            "sharpe_zero_risk_free": 0.39592134025868825,
+            "total_return": 0.032504289447624846
+          }
+        },
+        "validation": {
+          "benchmark": {
+            "annualized_return": 0.24886490249167648,
+            "annualized_volatility": 0.12568969420761103,
+            "final_equity": 340140.66303645965,
+            "max_drawdown": 0.08405611027415678,
+            "sharpe_zero_risk_free": 1.8316231631560167,
+            "total_return": 0.24886490249167648
+          },
+          "sessions": 252,
+          "strategy": {
+            "annualized_return": 0.14840930109842243,
+            "annualized_volatility": 0.1408592251605314,
+            "final_equity": 244160.56711337474,
+            "max_drawdown": 0.09018022697089044,
+            "sharpe_zero_risk_free": 1.0526313086453125,
+            "total_return": 0.14840930109842243
+          }
+        }
+      },
+      "strategy": {
+        "annualized_return": 0.09711607505552955,
+        "annualized_volatility": 0.11509187217329729,
+        "final_equity": 252096.8328585241,
+        "max_drawdown": 0.1690499783567349,
+        "sharpe_zero_risk_free": 0.8630953163749523,
+        "total_return": 1.5209683285852411
+      },
+      "total_costs": 51281.47949578756
+    },
+    "2.0": {
+      "benchmark": {
+        "annualized_return": 0.14876439124043794,
+        "annualized_volatility": 0.1800530573345573,
+        "final_equity": 398910.60329470824,
+        "max_drawdown": 0.3371727972226043,
+        "sharpe_zero_risk_free": 0.8607212970592437,
+        "total_return": 2.9891060329470824
+      },
+      "segments": {
+        "development": {
+          "benchmark": {
+            "annualized_return": 0.1336012976387011,
+            "annualized_volatility": 0.18392184835361194,
+            "final_equity": 272156.195508791,
+            "max_drawdown": 0.3371727972226043,
+            "sharpe_zero_risk_free": 0.7743449704022458,
+            "total_return": 1.72156195508791
+          },
+          "sessions": 2012,
+          "strategy": {
+            "annualized_return": 0.08812029160170831,
+            "annualized_volatility": 0.11419208263155205,
+            "final_equity": 196260.59027510558,
+            "max_drawdown": 0.16998723817190758,
+            "sharpe_zero_risk_free": 0.7969122937890929,
+            "total_return": 0.9626059027510558
+          }
+        },
+        "holdout": {
+          "benchmark": {
+            "annualized_return": 0.17516332566409498,
+            "annualized_volatility": 0.19501612900546153,
+            "final_equity": 398910.60329470824,
+            "max_drawdown": 0.18755235309427595,
+            "sharpe_zero_risk_free": 0.9239644904623008,
+            "total_return": 0.17365889462606976
+          },
+          "sessions": 250,
+          "strategy": {
+            "annualized_return": 0.024127233113004687,
+            "annualized_volatility": 0.09209148747198254,
+            "final_equity": 228150.0238590364,
+            "max_drawdown": 0.07667140942689768,
+            "sharpe_zero_risk_free": 0.3048417138075178,
+            "total_return": 0.023933473811080574
+          }
+        },
+        "validation": {
+          "benchmark": {
+            "annualized_return": 0.24886490249167648,
+            "annualized_volatility": 0.12568969420761103,
+            "final_equity": 339886.3205665919,
+            "max_drawdown": 0.08405611027415678,
+            "sharpe_zero_risk_free": 1.8316231631560085,
+            "total_return": 0.24886490249167648
+          },
+          "sessions": 252,
+          "strategy": {
+            "annualized_return": 0.1353131727850312,
+            "annualized_volatility": 0.14105111951569774,
+            "final_equity": 222817.23343789316,
+            "max_drawdown": 0.09347711230838228,
+            "sharpe_zero_risk_free": 0.9700374547790305,
+            "total_return": 0.1353131727850312
+          }
+        }
+      },
+      "strategy": {
+        "annualized_return": 0.0861943664919258,
+        "annualized_volatility": 0.11517315455817739,
+        "final_equity": 228150.0238590364,
+        "max_drawdown": 0.16998723817190758,
+        "sharpe_zero_risk_free": 0.7756725887298581,
+        "total_return": 1.2815002385903638
+      },
+      "total_costs": 64641.46831680301
+    }
+  },
+  "total_costs": 36190.75837428696,
+  "independent_ledger_reconciliation": {
+    "passed": true,
+    "ending_cash": 278536.86141682195,
+    "realized_pnl": 178536.8614168219,
+    "positions_closed": true
+  },
+  "offline_replay_byte_identical": true,
+  "selection": {
+    "data_date": "2026-12-21",
+    "selected_count": 0,
+    "market_regime": "risk_off",
+    "cash_weight": 1.0
+  },
+  "freshness": {
+    "status": "stale",
+    "required_data_date": "2026-12-22",
+    "incomplete_source_observation": "AAPL native close and adjclose null on 2026-12-22",
+    "no_price_filling": true
+  },
+  "codex": {
+    "analysis_id": "codex_2f0ff874482a91c3caa7525a",
+    "status": "completed_analysis",
+    "source_run_id": "price_study_51ffe0feddba07719ddc2299",
+    "evidence_sha256": "7fb2104cdae0917cee8a667cd90eb2fbeb899e214ab86ca9e3365dcd74f6f3ac",
+    "prompt_sha256": "1eca3904548dc63a0568ef56a2ac257a4892a98fb483d7095b75c9e99c403bfe",
+    "prompt_version": "price-research-cn-v1",
+    "cli_version": "codex-cli 0.180.0-alpha.5",
+    "model": "Codex default; CLI does not report resolved model",
+    "generated_at": "2026-12-23T13:26:18.398585+00:00",
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 0,
+      "input_tokens": 17328,
+      "output_tokens": 1823,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "verification": {
+    "strict_tests_passed": 372,
+    "ruff": "passed",
+    "mypy_sources": 52,
+    "mypy": "passed",
+    "pip_check": "passed",
+    "core_module_size": "passed",
+    "research_coverage_percent": 88.53
+  },
+  "browser": {
+    "browser": "headless Chrome",
+    "authentication": true,
+    "research_status": "stale_historical_explicit",
+    "candidate_rows": 20,
+    "equity_series": 2,
+    "codex_analysis_visible": true,
+    "downloads": [
+      {
+        "file": "report.md",
+        "bytes": 1105
+      },
+      {
+        "file": "report.json",
+        "bytes": 1817259
+      },
+      {
+        "file": "trades.csv",
+        "bytes": 473817
+      },
+      {
+        "file": "equity.csv",
+        "bytes": 210330
+      }
+    ],
+    "mobile_no_page_overflow": true,
+    "javascript_errors": [],
+    "non_auth_writes": [],
+    "passed": true
+  },
+  "execution_allowed": false,
+  "kill_switch_enabled": true,
+  "autopilot_enabled": false,
+  "paper_orders": 0,
+  "trade_ledger": 0,
+  "production_acceptance": {
+    "passed": false,
+    "reason": "price_only_research_not_production_PIT"
+  },
+  "limitations": [
+    "pool_selected_retrospectively_survivorship_and_selection_bias",
+    "sector_labels_are_frozen_research_assumptions_not_historical_PIT",
+    "current_vendor_adjustment_vintage_not_historical_source_archive",
+    "adjusted_price_simulation_units_not_actual_broker_share_prices",
+    "no_fundamental_news_earnings_calendar_or_bid_ask_features",
+    "fixed_rule_baseline_no_parameter_search_or_probability_calibration",
+    "zero_risk_free_return_and_no_cash_interest",
+    "daily_open_fills_with_fixed_cost_model_no_intraday_liquidity_simulation",
+    "sell_leg_statistics_are_not_independent_closed_trade_statistics"
+  ]
+}

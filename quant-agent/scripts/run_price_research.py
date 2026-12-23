@@ -14,7 +14,15 @@ if str(ROOT) not in sys.path:
 
 from services.ingestion.sec_facts import FreeDataError  # noqa: E402
 from services.ingestion.twelve_prices import TwelvePriceClient, read_price_key  # noqa: E402
-from services.research.price_data import canonical, digest, load_price_dataset, save_price_dataset  # noqa: E402
+from services.ingestion.yahoo_prices import YahooPriceClient  # noqa: E402
+from services.research.codex_analysis import analyze_research  # noqa: E402
+from services.research.price_data import (  # noqa: E402
+    REAL_PRICE_SOURCES,
+    canonical,
+    digest,
+    load_price_dataset,
+    save_price_dataset,
+)  # noqa: E402
 from services.research.price_only import PriceResearchConfig, run_price_study  # noqa: E402
 from services.research.price_publication import (  # noqa: E402
     StudyAttempt,
@@ -81,16 +89,18 @@ def _execute(args: argparse.Namespace, attempt: StudyAttempt) -> dict:
     if args.dataset:
         dataset = load_price_dataset(args.dataset)
     else:
-        key = read_price_key(ROOT)
         raw_by_symbol = {}
-        with TwelvePriceClient(key, quota_path=args.output_dir / "quota.sqlite") as client:
+        source_kind = "real_yahoo" if args.source == "yahoo" else "real_twelvedata"
+        client_factory = (YahooPriceClient() if args.source == "yahoo" else
+                          TwelvePriceClient(read_price_key(ROOT), quota_path=args.output_dir / "quota.sqlite"))
+        with client_factory as client:
             for symbol in sorted(set(config.securities) | {config.benchmark}):
                 raw_by_symbol[symbol] = client.daily(symbol, config.data_start, config.data_end)
                 print(json.dumps({"phase": "collecting", "symbol": symbol, "completed": len(raw_by_symbol),
                                   "required": len(config.securities) + 1}), file=sys.stderr)
         _, dataset = save_price_dataset(raw_by_symbol, start=config.data_start, end=config.data_end,
-                                       output_dir=args.output_dir / "datasets")
-    if dataset.manifest["source_kind"] != "real_twelvedata":
+                                       output_dir=args.output_dir / "datasets", source_kind=source_kind)
+    if dataset.manifest["source_kind"] not in REAL_PRICE_SOURCES:
         raise FreeDataError("synthetic or demo sources cannot produce a real research report")
     report = run_price_study(dataset, config)
     if args.config.read_bytes() != config_raw:
@@ -100,20 +110,30 @@ def _execute(args: argparse.Namespace, attempt: StudyAttempt) -> dict:
         "trades.csv": _csv_bytes(report["backtest"]["trades"]),
         "equity.csv": _csv_bytes(report["backtest"]["equity_curve"]),
     })
-    return {"status": report["status"], "report_path": str(report_dir / "report.md"),
+    summary = {"status": report["status"], "report_path": str(report_dir / "report.md"),
             "run_id": report["run_id"], "dataset_fingerprint": report["dataset_fingerprint"],
             "selection_data_date": report["selection"]["data_date"],
             "selected_count": report["selection"]["selected_count"],
             "backtest_metrics": report["backtest"]["strategy"], "execution_allowed": False}
+    if args.analyze:
+        try:
+            analysis = analyze_research(report, args.output_dir.resolve())
+            summary.update(codex_analysis_status=analysis["status"], analysis_id=analysis["analysis_id"])
+        except Exception as exc:
+            summary.update(codex_analysis_status="analysis_blocked",
+                           analysis_reason=str(exc) if isinstance(exc, FreeDataError) else type(exc).__name__)
+    return summary
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Free daily research; frozen replay or publisher-aware current study")
     parser.add_argument("--config", type=Path, default=ROOT / "docs/manifests/price_research_v1.json")
+    parser.add_argument("--source", choices=("yahoo", "twelve"), default="yahoo", help="free native daily source")
     parser.add_argument("--dataset", type=Path, help="reuse an immutable full dataset without network")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "artifacts/price_research")
     parser.add_argument("--current", action="store_true", help="derive the most recent published session and freeze its config")
     parser.add_argument("--as-of", help="zoned cutoff for --current; defaults to now")
+    parser.add_argument("--analyze", action="store_true", help="analyze the completed real study using local Codex login")
     args = parser.parse_args(argv)
     if args.as_of and not args.current:
         parser.error("--as-of requires --current")
@@ -127,7 +147,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(json.dumps({"status": "blocked", "reason": reason, "execution_allowed": False}, ensure_ascii=False))
                 return 2
             print(json.dumps(summary, indent=2))
-            return 0
+            return 4 if summary.get("codex_analysis_status") == "analysis_blocked" else 0
     except StudyBusy as exc:
         print(json.dumps({"status": "busy", "reason": str(exc), "execution_allowed": False}))
         return 3

@@ -37,6 +37,7 @@ from apps.api.routes.source_snapshots import router as source_snapshots_router
 from apps.api.routes.strategy_configs import router as strategy_configs_router
 from apps.api.routes.universe import router as universe_router
 from apps.dashboard.main import router as dashboard_router
+from apps.dashboard.price_page import router as price_dashboard_router
 from infra.config import CoreSettings
 from infra.db.schema_readiness import SchemaNotReadyError
 from infra.observability.logging import configure_logging, log_context
@@ -154,6 +155,7 @@ app.include_router(auth_router)
 app.include_router(universe_router)
 app.include_router(research_router)
 app.include_router(price_research_router)
+app.include_router(price_dashboard_router)
 app.include_router(recommendations_router)
 app.include_router(approvals_router)
 app.include_router(dashboard_router)
