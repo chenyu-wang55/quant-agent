@@ -13,7 +13,8 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 LOCAL_FIELDS = {"QUANT_AGENT_ACCESS_PASSWORD", "QUANT_AGENT_AUTH_SIGNING_SECRET", "DATABASE_URL", "DATA_PROVIDER",
-                "QUANT_AGENT_LOG_FILE", "QUANT_AGENT_LOG_LEVEL", "QUANT_AGENT_LOG_FORMAT"}
+                "QUANT_AGENT_LOG_FILE", "QUANT_AGENT_LOG_LEVEL", "QUANT_AGENT_LOG_FORMAT",
+                "QUANT_AGENT_COOKIE_SECURE"}
 
 
 def local_settings(root: Path) -> dict[str, str]:
@@ -37,6 +38,9 @@ def local_settings(root: Path) -> dict[str, str]:
     values.setdefault("DATA_PROVIDER", "yfinance")
     values.setdefault("QUANT_AGENT_LOG_FORMAT", "json")
     values.setdefault("QUANT_AGENT_LOG_FILE", str(root / "artifacts/runtime/api.json.log"))
+    # This launcher is restricted to plain HTTP on loopback. Preserve the
+    # authentication module's HTTPS cookie default for all other deployments.
+    values.setdefault("QUANT_AGENT_COOKIE_SECURE", "0")
     return values
 
 

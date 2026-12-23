@@ -78,6 +78,26 @@ def test_production_login_cookie_is_secure_by_default(monkeypatch) -> None:
     assert "HttpOnly" in session_cookie
 
 
+def test_loopback_launcher_cookie_session_works_in_non_test_mode(tmp_path, monkeypatch) -> None:
+    from scripts.run_api import local_settings
+
+    monkeypatch.delenv("QUANT_AGENT_COOKIE_SECURE", raising=False)
+    monkeypatch.setenv("QUANT_AGENT_AUTH_SIGNING_SECRET", "loopback-session-secret-at-least-32-chars")
+    settings = local_settings(tmp_path)
+    monkeypatch.setenv("QUANT_AGENT_COOKIE_SECURE", settings["QUANT_AGENT_COOKIE_SECURE"])
+    monkeypatch.setenv("QUANT_AGENT_TEST_MODE", "0")
+    with TestClient(app, base_url="http://127.0.0.1") as client:
+        response = client.post("/auth/login", json={"password": "test-access-password"})
+        assert response.status_code == 200
+        assert all(not cookie.secure for cookie in client.cookies.jar)
+        assert client.get("/auth/session").json()["authenticated"] is True
+        assert client.get("/dashboard").status_code == 200
+        csrf = client.cookies.get("quant_csrf")
+        assert csrf
+        assert client.post("/auth/logout", headers={"x-csrf-token": csrf}).status_code == 200
+        assert client.get("/auth/session").status_code == 401
+
+
 def test_read_approve_execute_roles_are_enforced(monkeypatch) -> None:
     monkeypatch.setenv("QUANT_AGENT_READ_PASSWORD", "read-only-password")
     monkeypatch.setenv("QUANT_AGENT_APPROVAL_PASSWORD", "approval-password")
