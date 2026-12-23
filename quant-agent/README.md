@@ -17,6 +17,12 @@ Yahoo needs no key. Its incomplete 2026-12-22 bar is rejected, so the dashboard 
 archive as historical. Open `/dashboard/price-research` after starting the authenticated local API.
 Run `scripts/run_price_research.py --current --source yahoo --analyze` with the project Python to refresh.
 These studies never authorize trading and retain explicit selection/survivorship limitations.
+
+[Local observer and virtual trading](docs/observer_and_paper.md): open `http://127.0.0.1:8001/`
+without a password, or double-click `启动策略观察站.command`. Interactive equity/drawdown charts,
+monthly returns, daily playback, holdings and fills use real archived market data. Separate
+prospective virtual accounts start with $100,000 and pause on incomplete prices. The observer
+exposes no trading endpoints; the operational API retains authentication.
 The [December reliability update](docs/optimization_progress_2026-12-22.md) adds daily portfolio accounting,
 safe report publication and a [runtime recovery guide](docs/runtime_recovery.md).
 

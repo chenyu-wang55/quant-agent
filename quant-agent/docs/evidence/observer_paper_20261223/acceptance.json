@@ -1,0 +1,225 @@
+{
+  "checked_at": "2026-12-23T14:44:43.693738+00:00",
+  "scope": "loopback_observer_and_isolated_virtual_trading",
+  "observer": {
+    "url": "http://127.0.0.1:8001/",
+    "password_required": false,
+    "read_only_http": true,
+    "operational_routes_loaded": false,
+    "remote_client_rejected": true,
+    "host_validation": true,
+    "cross_site_data_reads_rejected": true,
+    "refresh_minutes": 15,
+    "autostart_installed": false
+  },
+  "source_run_id": "price_study_51ffe0feddba07719ddc2299",
+  "dataset_fingerprint": "39aa879a8dbadd5b652db531b4eb99efc5b46267ce178e6c48ef969fbc4f8ff2",
+  "replay_id": "replay_9b2d85f1bcd41759e89b598e",
+  "historical_replays": [
+    {
+      "key": "2024",
+      "label": "2024 年历史模拟",
+      "start": "2024-01-02",
+      "end": "2024-12-31",
+      "sessions": 252,
+      "orders": 453,
+      "strategy": {
+        "annualized_return": 0.17473839647646905,
+        "annualized_volatility": 0.13652077167263837,
+        "final_equity": 117473.8396476469,
+        "max_drawdown": 0.08919442873384215,
+        "sharpe_zero_risk_free": 1.2478361261508548,
+        "total_return": 0.17473839647646905
+      },
+      "benchmark": {
+        "annualized_return": 0.25531370206814263,
+        "annualized_volatility": 0.12552746541157492,
+        "final_equity": 125531.37020681426,
+        "max_drawdown": 0.08405611027415683,
+        "sharpe_zero_risk_free": 1.8748963430080858,
+        "total_return": 0.25531370206814263
+      },
+      "benchmark80": {
+        "annualized_return": 0.20425096165451406,
+        "annualized_volatility": 0.10308962226422476,
+        "final_equity": 120425.09616545141,
+        "max_drawdown": 0.06958480723464114,
+        "sharpe_zero_risk_free": 1.854967998561293,
+        "total_return": 0.20425096165451406
+      },
+      "double_cost_return": 0.1446703541377774,
+      "costs": 3002.3956676914113,
+      "independent_ledger_passed": true,
+      "all_decisions_before_open": true,
+      "all_signal_prices_available_at_decision": true,
+      "monthly_reconciliation": true
+    },
+    {
+      "key": "2025",
+      "label": "2025 年历史模拟",
+      "start": "2025-01-02",
+      "end": "2025-12-31",
+      "sessions": 250,
+      "orders": 313,
+      "strategy": {
+        "annualized_return": 0.015036539356287237,
+        "annualized_volatility": 0.09833520164473815,
+        "final_equity": 101491.6316113786,
+        "max_drawdown": 0.07877478614788558,
+        "sharpe_zero_risk_free": 0.20085428617095616,
+        "total_return": 0.014916316113785966
+      },
+      "benchmark": {
+        "annualized_return": 0.17028598533542283,
+        "annualized_volatility": 0.1951144083745527,
+        "final_equity": 116882.63780099068,
+        "max_drawdown": 0.18755235309427606,
+        "sharpe_zero_risk_free": 0.9022665490158016,
+        "total_return": 0.16882637800990685
+      },
+      "benchmark80": {
+        "annualized_return": 0.13621206075624825,
+        "annualized_volatility": 0.15415660281792645,
+        "final_equity": 113506.11024079255,
+        "max_drawdown": 0.15115935283075418,
+        "sharpe_zero_risk_free": 0.9047417524744475,
+        "total_return": 0.13506110240792557
+      },
+      "double_cost_return": -0.0031013629549303534,
+      "costs": 1782.1668981271994,
+      "independent_ledger_passed": true,
+      "all_decisions_before_open": true,
+      "all_signal_prices_available_at_decision": true,
+      "monthly_reconciliation": true
+    },
+    {
+      "key": "2026",
+      "label": "2026 年历史模拟",
+      "start": "2026-01-02",
+      "end": "2026-12-21",
+      "sessions": 244,
+      "orders": 306,
+      "strategy": {
+        "annualized_return": 0.023736254430482884,
+        "annualized_volatility": 0.0803195068994661,
+        "final_equity": 102297.41332830624,
+        "max_drawdown": 0.06948164346011138,
+        "sharpe_zero_risk_free": 0.3321435021991284,
+        "total_return": 0.022974133283062415
+      },
+      "benchmark": {
+        "annualized_return": 0.07959143479390773,
+        "annualized_volatility": 0.16021796727339305,
+        "final_equity": 107696.99245999391,
+        "max_drawdown": 0.11618689740653447,
+        "sharpe_zero_risk_free": 0.5578741991178253,
+        "total_return": 0.07696992459993912
+      },
+      "benchmark80": {
+        "annualized_return": 0.06365778102171893,
+        "annualized_volatility": 0.12937936442249764,
+        "final_equity": 106157.59396799514,
+        "max_drawdown": 0.09534005628590121,
+        "sharpe_zero_risk_free": 0.5415093602116465,
+        "total_return": 0.06157593967995134
+      },
+      "double_cost_return": 0.0039575128082809385,
+      "costs": 1948.0366421651079,
+      "independent_ledger_passed": true,
+      "all_decisions_before_open": true,
+      "all_signal_prices_available_at_decision": true,
+      "monthly_reconciliation": true
+    },
+    {
+      "key": "after_freeze",
+      "label": "股票池冻结后回放",
+      "start": "2026-10-14",
+      "end": "2026-12-21",
+      "sessions": 48,
+      "orders": 79,
+      "strategy": {
+        "annualized_return": -0.23085356242863342,
+        "annualized_volatility": 0.09896179392428729,
+        "final_equity": 95123.41531854299,
+        "max_drawdown": 0.06011988749868178,
+        "sharpe_zero_risk_free": -2.6023251340691935,
+        "total_return": -0.04876584681457008
+      },
+      "benchmark": {
+        "annualized_return": -0.2544644365710659,
+        "annualized_volatility": 0.24923907944108561,
+        "final_equity": 94560.17341327414,
+        "max_drawdown": 0.1127617093502656,
+        "sharpe_zero_risk_free": -1.0554039504089432,
+        "total_return": -0.0543982658672586
+      },
+      "benchmark80": {
+        "annualized_return": -0.20831622006764394,
+        "annualized_volatility": 0.19664904071736475,
+        "final_equity": 95648.13873061932,
+        "max_drawdown": 0.09020936748021238,
+        "sharpe_zero_risk_free": -1.090970695322904,
+        "total_return": -0.043518612693806746
+      },
+      "double_cost_return": -0.0556788758550526,
+      "costs": 702.4529293970397,
+      "independent_ledger_passed": true,
+      "all_decisions_before_open": true,
+      "all_signal_prices_available_at_decision": true,
+      "monthly_reconciliation": true
+    }
+  ],
+  "forward": {
+    "mode": "forward_paper",
+    "started_at": "2026-12-23T14:25:19.920383+00:00",
+    "cash": 100000.0,
+    "recorded_fills": 0,
+    "pending_plan": null,
+    "status": "waiting_data",
+    "required_data_date": "2026-12-22",
+    "source_reason": "AAPL incomplete daily prices on 2026-12-22; no price filling allowed",
+    "historical_fills_not_imported": true
+  },
+  "browser": {
+    "password_free": true,
+    "default_2026_equity": "102297.41",
+    "historical_scenarios": 4,
+    "candidate_rows": 20,
+    "monthly_cells": 12,
+    "canvas_hover": true,
+    "legend_toggles": true,
+    "range_controls": true,
+    "replay_slider_and_playback": true,
+    "forward_separate_no_fabricated_returns": true,
+    "mobile_no_page_overflow": true,
+    "javascript_errors": [],
+    "writes": [],
+    "passed": true
+  },
+  "verification": {
+    "strict_tests_passed": 397,
+    "ruff": "passed",
+    "mypy_sources": 58,
+    "mypy": "passed",
+    "paper_and_observer_coverage_percent": 92.65,
+    "pip_check": "passed",
+    "module_size": "passed",
+    "launcher_syntax": "passed"
+  },
+  "operational_db_counts": {
+    "paper_orders": 0,
+    "trade_ledger": 0
+  },
+  "execution_allowed": false,
+  "conclusion_cn": "三个年度独立模拟均未跑赢SPY。冻结后短期回放亏损，样本不足，不能证明稳定收益优势。",
+  "limitations": [
+    "static_retrospective_survivor_pool",
+    "independent_cash_and_rebalance_anchor_reset_per_case",
+    "vendor_adjusted_economic_units",
+    "fixed_cost_daily_open_fills_no_intraday_liquidity",
+    "no_terminal_liquidation_cost",
+    "forward_account_paused_on_missing_prices",
+    "adjustment_vintage_changes_require_reconciliation",
+    "codex_text_scoped_to_original_2016_2025_study"
+  ]
+}

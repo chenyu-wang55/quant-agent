@@ -117,6 +117,17 @@ jobs:
           --cov=services.ingestion.daily_bar_time
           --cov-report=term-missing
           --cov-fail-under=80
+      - name: Enforce isolated paper account and observer coverage
+        if: matrix.python-version == '3.13'
+        run: >-
+          pytest -q tests/unit/test_virtual_paper.py tests/integration/test_local_observer.py
+          -W error::ResourceWarning
+          -W error::pytest.PytestUnraisableExceptionWarning
+          --cov=services.research.paper_simulation
+          --cov=services.research.paper_runtime
+          --cov=apps.observer.main
+          --cov-report=term-missing
+          --cov-fail-under=80
 
   dependency-audit:
     runs-on: ubuntu-latest
