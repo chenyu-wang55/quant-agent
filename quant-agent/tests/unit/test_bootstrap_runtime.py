@@ -52,3 +52,11 @@ def test_api_private_settings_load_only_api_fields_without_shell_expansion(tmp_p
     assert values["QUANT_AGENT_ACCESS_PASSWORD"] == "private-api-password"
     assert "QUANT_ALLOW_AUTOPILOT_LIVE" not in values and "TWELVE_DATA_API_KEY" not in values
     assert values["DATABASE_URL"] == "sqlite:///" + str(tmp_path / "quant_agent_v2.db")
+    assert values["QUANT_AGENT_COOKIE_SECURE"] == "0"
+
+
+def test_explicit_https_cookie_setting_is_preserved(tmp_path, monkeypatch):
+    monkeypatch.setenv("QUANT_AGENT_ACCESS_PASSWORD", "test-access-password")
+    monkeypatch.setenv("QUANT_AGENT_AUTH_SIGNING_SECRET", "x" * 32)
+    monkeypatch.setenv("QUANT_AGENT_COOKIE_SECURE", "1")
+    assert local_settings(tmp_path)["QUANT_AGENT_COOKIE_SECURE"] == "1"

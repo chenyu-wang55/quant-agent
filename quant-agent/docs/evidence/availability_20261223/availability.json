@@ -1,0 +1,210 @@
+{
+  "checked_at": "2026-12-23T07:48:29.705629+00:00",
+  "base_commit": "4af79f42ff8b53fd7dc16a88f6d92a421f603fee",
+  "verified_branch": "codex/availability-login-20261223",
+  "source_patch_sha256": "3cb008f117c927e2c657d7eb74bd7da81d1f409cfc70d1018bb1553ab3ad9cbf",
+  "strict_tests_passed": 344,
+  "strict_tests_seconds": 17.96,
+  "ruff": "passed",
+  "mypy_source_files": 49,
+  "mypy": "passed",
+  "pip_check": "passed",
+  "core_size": "passed",
+  "http": {
+    "checked_at": "2026-12-23T07:44:39.072903+00:00",
+    "commit": "4af79f42ff8b53fd7dc16a88f6d92a421f603fee",
+    "python_version": "3.13.18",
+    "checks": [
+      {
+        "name": "api_liveness",
+        "passed": true,
+        "actual": 200
+      },
+      {
+        "name": "login_page",
+        "passed": true,
+        "actual": 200
+      },
+      {
+        "name": "dashboard_requires_login",
+        "passed": true,
+        "actual": 303
+      },
+      {
+        "name": "protected_api_requires_login",
+        "passed": true,
+        "actual": 401
+      },
+      {
+        "name": "password_login",
+        "passed": true,
+        "actual": 200
+      },
+      {
+        "name": "login_authenticated",
+        "passed": true,
+        "actual": true
+      },
+      {
+        "name": "cookie_session",
+        "passed": true,
+        "actual": 200,
+        "authenticated": true
+      },
+      {
+        "name": "authenticated_dashboard",
+        "passed": true,
+        "actual": 200,
+        "html_present": true
+      },
+      {
+        "name": "api_schema",
+        "passed": true,
+        "actual": 200
+      },
+      {
+        "name": "price_research_route_registered",
+        "passed": true,
+        "actual": true
+      },
+      {
+        "name": "/backtests/runs",
+        "passed": true,
+        "actual": 200,
+        "rows": 0
+      },
+      {
+        "name": "/positions",
+        "passed": true,
+        "actual": 200,
+        "rows": 0
+      },
+      {
+        "name": "/paper-orders?limit=1",
+        "passed": true,
+        "actual": 200,
+        "rows": 0
+      },
+      {
+        "name": "/source-snapshots?limit=1",
+        "passed": true,
+        "actual": 200,
+        "rows": 1
+      },
+      {
+        "name": "price_research_api",
+        "passed": true,
+        "actual": 200
+      },
+      {
+        "name": "/execution/kill-switch",
+        "passed": true,
+        "actual": 200
+      },
+      {
+        "name": "/execution/autopilot-policy",
+        "passed": true,
+        "actual": 200
+      },
+      {
+        "name": "/execution/paper-shadow-readiness",
+        "passed": true,
+        "actual": 200
+      },
+      {
+        "name": "control_center",
+        "passed": true,
+        "actual": 200
+      },
+      {
+        "name": "session_logout",
+        "passed": true,
+        "actual": 200
+      },
+      {
+        "name": "logout_removes_cookie_access",
+        "passed": true,
+        "actual": 401
+      }
+    ],
+    "research": {
+      "status": "blocked",
+      "reason": "configure a personal free Basic TWELVE_DATA_API_KEY in .env.local; demo data is not accepted",
+      "execution_allowed": false,
+      "current_candidates_present": false
+    },
+    "readiness": {
+      "http_status": 503,
+      "ready": false,
+      "trading_ready": false,
+      "nonpassing_checks": [
+        {
+          "name": "data_provider",
+          "status": "fail"
+        },
+        {
+          "name": "source_snapshot",
+          "status": "warn"
+        }
+      ]
+    },
+    "/execution/kill-switch": {
+      "enabled": true
+    },
+    "/execution/autopilot-policy": {
+      "enabled": false,
+      "auto_execute_approved": false,
+      "auto_execution_mode": "paper"
+    },
+    "/execution/paper-shadow-readiness": {
+      "observed_trading_days": 0,
+      "passed": false
+    },
+    "database": {
+      "quick_check": "ok",
+      "revision": "20260721_0037",
+      "snapshot_provider_counts": {
+        "MockMarketDataProvider": 594
+      },
+      "latest_snapshot_as_of": "2026-07-08 18:22:02.517967",
+      "backtest_runs_rows": 0,
+      "paper_orders_rows": 0,
+      "trade_ledger_rows": 0
+    },
+    "personal_free_key_present": false,
+    "free_price_source": {
+      "status": "blocked",
+      "reason": "configure a personal free Basic TWELVE_DATA_API_KEY in .env.local; demo data is not accepted"
+    },
+    "worker_loaded": false,
+    "api_launchagent_installed": false,
+    "preflight": {
+      "status": "blocked",
+      "failures": [
+        "point_in_time_universe",
+        "point_in_time_fundamentals",
+        "point_in_time_events",
+        "point_in_time_earnings",
+        "point_in_time_validation_report"
+      ]
+    },
+    "functional_http_checks_passed": true,
+    "functional_http_check_count": 21,
+    "real_selection_and_backtest_available": false
+  },
+  "browser": {
+    "browser": "headless installed Chrome",
+    "login_page_verified": true,
+    "browser_login_succeeded": true,
+    "authenticated_session_verified": true,
+    "dashboard_title": "Quant 实时看板",
+    "dashboard_heading_present": true,
+    "logout_verified": true,
+    "logout_mode": "authenticated_api",
+    "javascript_errors": [],
+    "blocked_non_auth_write_requests": [],
+    "passed": true
+  },
+  "trade_execution_tested": false,
+  "real_research_completed": false
+}

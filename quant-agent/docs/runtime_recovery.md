@@ -34,6 +34,8 @@ python3 scripts/bootstrap_runtime.py
 
 入口固定监听`127.0.0.1:8000`，使用项目环境、绝对数据库默认路径和私有认证配置；`--port`可更换端口。配置解析不执行shell，也不从文件加载自动执行开关。页面为`http://127.0.0.1:8000/dashboard`。
 
+该本机HTTP入口默认设置`QUANT_AGENT_COOKIE_SECURE=0`，使登录会话可随回环HTTP请求发送。通过HTTPS反向代理部署时可显式设置为1；通用API的生产默认仍为Secure Cookie。登录可用性检查应包含Cookie会话和页面访问。
+
 交互启动需要保持进程运行。当前机器的LaunchAgent启动曾阻塞在系统加载器读取项目解释器的阶段，尚未验证登录自动启动；本轮已停止该任务并在忽略的runtime目录保留私有配置。确认宿主机对部署目录和解释器的访问权限后，再使用现有`manage_api_launchd.py`安装服务，并以端口及认证检查作为成功标准。
 
 `/health/live`正常仅说明API进程存活。当前完整PIT输入仍缺，`/health/ready`应返回503及`trading_ready=false`；日频研究和生产交易就绪为不同状态。
