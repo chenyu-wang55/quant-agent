@@ -1,0 +1,13 @@
+{
+  "fixture_kind": "synthetic_publication_only_no_real_data",
+  "older_and_newer_run_exit_codes": {
+    "newer": 2,
+    "older": 0
+  },
+  "state_after_newer_refresh_failed": "blocked",
+  "state_after_older_run_completed": "completed_research",
+  "read_endpoint_publishes_older_report": true,
+  "old_data_date": "2026-10-12",
+  "audit_local_date": "2026-12-22",
+  "read_endpoint_staleness_state": null
+}

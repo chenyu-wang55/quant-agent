@@ -13,6 +13,7 @@ from urllib.request import urlopen
 
 from domain.entities.models import FundamentalSnapshot, MarketBar, NewsEvent, SecurityMetadata
 from infra.config import env_flag, env_int, env_text
+from services.ingestion.daily_bar_time import close_published_at
 from services.ingestion.interfaces import DataProvider
 from services.ingestion.point_in_time_validator import (
     PointInTimeDatasetPaths,
@@ -645,11 +646,11 @@ class YFinanceProvider(DataProvider):
 
         bars: list[MarketBar] = []
         for idx, row in history.iterrows():
-            timestamp = idx.to_pydatetime()
-            if timestamp.tzinfo is None:
-                timestamp = timestamp.replace(tzinfo=timezone.utc)
-            else:
-                timestamp = timestamp.astimezone(timezone.utc)
+            if idx.to_pydatetime().date() > end.date():
+                continue
+            # A midnight row label is the session date, not the availability
+            # of its closing OHLC. Keep it after the actual exchange close.
+            timestamp = close_published_at(idx.to_pydatetime().date())
             if timestamp > end:
                 continue
             bars.append(

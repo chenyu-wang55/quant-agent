@@ -10,6 +10,8 @@ htmlcov/
 
 .venv/
 venv/
+.runtime/
+artifacts/runtime/
 
 quant_agent.db
 quant_agent_v2.db

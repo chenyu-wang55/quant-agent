@@ -4,6 +4,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
+from services.execution.market_calendar import xnys_session
 from services.ingestion.vendors import yfinance_provider as provider_module
 from services.ingestion.vendors.yfinance_provider import (
     ProviderDataError,
@@ -72,9 +73,15 @@ class _FakeTicker:
             {"providerPublishTime": int((now + timedelta(hours=1)).timestamp())},
             {"providerPublishTime": int((now - timedelta(days=30)).timestamp())},
         ]
+        previous_sessions = []
+        candidate = now - timedelta(days=1)
+        while len(previous_sessions) < 2:
+            if xnys_session(candidate.date()).is_trading_day:
+                previous_sessions.append(candidate)
+            candidate -= timedelta(days=1)
         self.history_rows = [
             (
-                now - timedelta(days=2),
+                previous_sessions[1],
                 {
                     "Open": 98.0,
                     "High": 101.0,
@@ -87,7 +94,7 @@ class _FakeTicker:
                 },
             ),
             (
-                now - timedelta(days=1),
+                previous_sessions[0],
                 {
                     "Open": 100.0,
                     "High": 104.0,
@@ -139,6 +146,25 @@ def _provider(now: datetime) -> YFinanceProvider:
 
 def _write_csv(path, header: str, *rows: str) -> None:
     path.write_text("\n".join([header, *rows, ""]), encoding="utf-8")
+
+
+def test_daily_close_is_not_available_at_its_midnight_label():
+    now = datetime(2026, 4, 10, 12, tzinfo=timezone.utc)
+    provider = _provider(now)
+    ticker = provider._ticker("AAPL")
+    ticker.history_rows = [(datetime(2026, 4, 9, tzinfo=timezone.utc), ticker.history_rows[0][1])]
+    with pytest.raises(ProviderDataError, match="no as-of"):
+        provider.get_bars("AAPL", datetime(2026, 4, 9, 12, tzinfo=timezone.utc))
+    afternoon = provider.get_bars("AAPL", datetime(2026, 4, 9, 21, tzinfo=timezone.utc))
+    assert afternoon[-1].timestamp.isoformat() == "2026-04-09T20:15:00+00:00"
+
+
+def test_daily_close_publication_handles_early_close_and_dst():
+    from datetime import date
+
+    from services.ingestion.daily_bar_time import close_published_at
+    assert close_published_at(date(2026, 4, 9)).isoformat() == "2026-04-09T20:15:00+00:00"
+    assert close_published_at(date(2025, 11, 28)).isoformat() == "2025-11-28T18:15:00+00:00"
 
 
 def test_helpers_retry_cache_quality_and_parsing(monkeypatch, tmp_path) -> None:

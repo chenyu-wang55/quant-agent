@@ -11,7 +11,7 @@ def test_locked_packages_support_both_python_matrix_versions():
     incompatible = []
     for name in preflight._locked_versions(lock):
         constraint = distribution(name).metadata.get("Requires-Python")
-        if constraint and any(version not in SpecifierSet(constraint) for version in ("3.11", "3.13")):
+        if constraint and any(version not in SpecifierSet(constraint) for version in ("3.11.5", "3.13")):
             incompatible.append((name, constraint))
     assert incompatible == [], "A common dependency lock must support both Python matrix versions"
 

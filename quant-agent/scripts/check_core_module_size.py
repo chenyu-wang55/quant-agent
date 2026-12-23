@@ -9,6 +9,7 @@ TARGET_PATTERNS = (
     "apps/api/state_*.py",
     "apps/worker/*.py",
     "apps/dashboard/main.py",
+    "services/research/backtest_*.py",
 )
 
 

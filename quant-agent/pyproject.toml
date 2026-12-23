@@ -7,7 +7,7 @@ name = "quant-agent"
 version = "0.1.0"
 description = "PRD-aligned quant research and trading recommendation platform"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.11.5"
 dependencies = [
   "fastapi>=0.115.0",
   "uvicorn[standard]>=0.30.0",
@@ -52,6 +52,10 @@ python_version = "3.11"
 files = [
   "apps/api/auth.py",
   "apps/api/dependencies.py",
+  "apps/api/routes/price_research.py",
+  "scripts/bootstrap_runtime.py",
+  "scripts/run_price_research.py",
+  "scripts/run_api.py",
   "apps/worker/automation.py",
   "apps/worker/automation_helpers.py",
   "apps/worker/broker_cycles.py",
@@ -75,16 +79,21 @@ files = [
   "services/ingestion/free_sources.py",
   "services/ingestion/free_dataset.py",
   "services/ingestion/twelve_prices.py",
+  "services/ingestion/daily_bar_time.py",
   "services/ingestion/vendors/yfinance_provider.py",
   "services/ranking/pipeline.py",
   "services/llm/client.py",
   "services/llm/evidence.py",
   "services/llm/evaluation.py",
   "services/research/backtest_engine.py",
+  "services/research/backtest_execution.py",
+  "services/research/backtest_metrics.py",
   "services/research/calibration.py",
   "services/research/walk_forward.py",
   "services/research/price_data.py",
   "services/research/price_only.py",
+  "services/research/price_publication.py",
+  "services/research/price_schedule.py",
   "services/risk/engine.py"
 ]
 follow_imports = "skip"

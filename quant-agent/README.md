@@ -13,6 +13,8 @@ An independent [explicit-pool daily-price study](docs/price_research.md) provide
 price collection, frozen technical stock selection and cost-aware backtests. Real completion
 requires the owner's personal data key and complete dated inputs; it never authorizes trading.
 See the [implementation evidence and outstanding real-data dependency](docs/price_research_delivery_2026-10-13.md).
+The [December reliability update](docs/optimization_progress_2026-12-22.md) adds daily portfolio accounting,
+safe report publication and a [runtime recovery guide](docs/runtime_recovery.md).
 
 ## Scope
 
