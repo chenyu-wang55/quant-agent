@@ -57,6 +57,10 @@ files = [
   "scripts/run_price_research.py",
   "scripts/analyze_price_research.py",
   "scripts/run_api.py",
+  "scripts/run_observer.py",
+  "scripts/run_paper_simulation.py",
+  "apps/observer/main.py",
+  "apps/api/routes/paper_simulation.py",
   "apps/worker/automation.py",
   "apps/worker/automation_helpers.py",
   "apps/worker/broker_cycles.py",
@@ -97,6 +101,8 @@ files = [
   "services/research/price_publication.py",
   "services/research/price_schedule.py",
   "services/research/codex_analysis.py",
+  "services/research/paper_simulation.py",
+  "services/research/paper_runtime.py",
   "services/risk/engine.py"
 ]
 follow_imports = "skip"
@@ -111,3 +117,6 @@ show_error_codes = true
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["apps*", "domain*", "infra*", "services*"]
+
+[tool.setuptools.package-data]
+"apps.dashboard" = ["observer.html", "observer.css", "observer.js"]

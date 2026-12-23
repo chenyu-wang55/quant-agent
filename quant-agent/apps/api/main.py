@@ -27,6 +27,7 @@ from apps.api.routes.health import router as health_router
 from apps.api.routes.metrics import router as metrics_router
 from apps.api.routes.operations import router as operations_router
 from apps.api.routes.paper_orders import router as paper_orders_router
+from apps.api.routes.paper_simulation import router as virtual_paper_router
 from apps.api.routes.portfolio import router as portfolio_router
 from apps.api.routes.positions import router as positions_router
 from apps.api.routes.price_research import router as price_research_router
@@ -156,6 +157,7 @@ app.include_router(universe_router)
 app.include_router(research_router)
 app.include_router(price_research_router)
 app.include_router(price_dashboard_router)
+app.include_router(virtual_paper_router)
 app.include_router(recommendations_router)
 app.include_router(approvals_router)
 app.include_router(dashboard_router)
