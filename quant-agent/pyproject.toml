@@ -55,6 +55,7 @@ files = [
   "apps/api/routes/price_research.py",
   "scripts/bootstrap_runtime.py",
   "scripts/run_price_research.py",
+  "scripts/analyze_price_research.py",
   "scripts/run_api.py",
   "apps/worker/automation.py",
   "apps/worker/automation_helpers.py",
@@ -79,6 +80,7 @@ files = [
   "services/ingestion/free_sources.py",
   "services/ingestion/free_dataset.py",
   "services/ingestion/twelve_prices.py",
+  "services/ingestion/yahoo_prices.py",
   "services/ingestion/daily_bar_time.py",
   "services/ingestion/vendors/yfinance_provider.py",
   "services/ranking/pipeline.py",
@@ -94,6 +96,7 @@ files = [
   "services/research/price_only.py",
   "services/research/price_publication.py",
   "services/research/price_schedule.py",
+  "services/research/codex_analysis.py",
   "services/risk/engine.py"
 ]
 follow_imports = "skip"

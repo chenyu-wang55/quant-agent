@@ -407,6 +407,7 @@ HOME_PAGE = """
       <div>
         <div class="eyebrow">US EQUITY QUANT DESK</div>
         <h1>Quant 实时交易看板</h1>
+        <a href="/dashboard/price-research" style="color:#d9f4ff">真实选股 · 回测 · Codex 分析 →</a>
         <div class="desc" id="meta">加载中...</div>
       </div>
       <div class="right">

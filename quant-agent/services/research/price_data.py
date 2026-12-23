@@ -18,6 +18,15 @@ from services.ingestion.free_sources import normalized_ticker
 from services.ingestion.sec_facts import FreeDataError
 
 EASTERN = ZoneInfo("America/New_York")
+REAL_PRICE_SOURCES = frozenset({"real_twelvedata", "real_yahoo"})
+
+
+def _normalize(raw: bytes, symbol: str, start: date, end: date, source_kind: str) -> tuple[PriceBar, ...]:
+    if source_kind == "real_yahoo":
+        from services.ingestion.yahoo_prices import normalize_yahoo
+
+        return normalize_yahoo(json.loads(raw), symbol, start, end)
+    return normalize_twelve(json.loads(raw), symbol, start, end)
 
 
 def canonical(value: Any) -> bytes:
@@ -121,12 +130,15 @@ class PriceDataset:
 
 def save_price_dataset(raw_by_symbol: dict[str, bytes], *, start: date, end: date,
                        output_dir: Path, source_kind: str = "real_twelvedata") -> tuple[Path, PriceDataset]:
-    if source_kind not in {"real_twelvedata", "synthetic_test"}:
+    if source_kind not in REAL_PRICE_SOURCES | {"synthetic_test"}:
         raise FreeDataError("unknown daily-price source kind")
-    bars = {symbol: normalize_twelve(json.loads(raw), symbol, start, end) for symbol, raw in raw_by_symbol.items()}
+    bars = {symbol: _normalize(raw, symbol, start, end, source_kind) for symbol, raw in raw_by_symbol.items()}
     manifest: dict[str, Any] = {
         "schema_version": 1, "kind": "price_only_research_dataset", "source_kind": source_kind,
-        "source_url": "https://api.twelvedata.com/time_series", "adjust": "all",
+        "source_url": ("https://query1.finance.yahoo.com/v8/finance/chart/" if source_kind == "real_yahoo"
+                       else "https://api.twelvedata.com/time_series"), "adjust": "all",
+        "adjustment_method": ("native_adjclose_over_close_applied_to_OHLC" if source_kind == "real_yahoo"
+                              else "vendor_adjust_all"),
         "start": start.isoformat(), "end": end.isoformat(), "symbols": sorted(bars),
         "production_pit_verified": False, "survivorship_bias_free": False,
         "publication_rule": "next_XNYS_session_midnight_Eastern", "paid_endpoints_used": False,
@@ -168,7 +180,7 @@ def load_price_dataset(path: Path) -> PriceDataset:
     if manifest_path.is_symlink():
         raise FreeDataError("daily-price manifest cannot be a symbolic link")
     manifest = json.loads(manifest_path.read_bytes())
-    if not isinstance(manifest, dict) or manifest.get("source_kind") not in {"real_twelvedata", "synthetic_test"}:
+    if not isinstance(manifest, dict) or manifest.get("source_kind") not in REAL_PRICE_SOURCES | {"synthetic_test"}:
         raise FreeDataError("unknown daily-price source kind")
     if manifest.get("schema_version") != 1 or manifest.get("kind") != "price_only_research_dataset":
         raise FreeDataError("not a daily-price research dataset")
@@ -191,6 +203,7 @@ def load_price_dataset(path: Path) -> PriceDataset:
         raw_by_symbol[symbol] = raw
     if set(raw_by_symbol) != set(manifest["symbols"]):
         raise FreeDataError("daily-price archive symbol coverage differs from manifest")
-    bars = {symbol: normalize_twelve(json.loads(raw), symbol, date.fromisoformat(manifest["start"]),
-                                    date.fromisoformat(manifest["end"])) for symbol, raw in raw_by_symbol.items()}
+    bars = {symbol: _normalize(raw, symbol, date.fromisoformat(manifest["start"]),
+                               date.fromisoformat(manifest["end"]), manifest["source_kind"])
+            for symbol, raw in raw_by_symbol.items()}
     return PriceDataset(bars=bars, fingerprint=fingerprint, manifest=manifest)

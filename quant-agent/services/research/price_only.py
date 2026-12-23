@@ -10,7 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from services.ingestion.free_sources import normalized_ticker
 from services.ingestion.sec_facts import FreeDataError
-from services.research.price_data import EASTERN, PriceDataset, digest, sessions
+from services.research.price_data import EASTERN, REAL_PRICE_SOURCES, PriceDataset, digest, sessions
 
 
 class PriceResearchConfig(BaseModel):
@@ -250,7 +250,7 @@ def run_price_study(dataset: PriceDataset, config: PriceResearchConfig) -> dict[
         raise FreeDataError("latest research ranking does not use the required complete daily price date")
     payload = {
         "schema_version": 1,
-        "status": "completed_research" if dataset.manifest["source_kind"] == "real_twelvedata" else "completed_synthetic_test",
+        "status": "completed_research" if dataset.manifest["source_kind"] in REAL_PRICE_SOURCES else "completed_synthetic_test",
         "research_kind": "explicit_pool_price_only",
         "strategy_config_id": digest(config.model_dump(mode="json")), "dataset_fingerprint": dataset.fingerprint,
         "source_kind": dataset.manifest["source_kind"], "config": config.model_dump(mode="json"),
