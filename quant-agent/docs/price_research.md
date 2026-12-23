@@ -20,6 +20,16 @@ TWELVE_DATA_API_KEY=你的个人免费密钥
 
 默认冻结配置为 `docs/manifests/price_research_v1.json`，输出 `artifacts/price_research/`，其中包括请求缓存、按内容指纹保存的不可变原始数据、冻结配置与独立run目录。默认先收齐股票池和SPY的全部交易日，缺失任何日期、错误时区、不同标的、无效OHLC或部分响应均拒绝。有效已取得的请求可复用缓存；失败不会生成虚假的最新候选。
 
+2026-12可靠性更新增加当前研究入口：
+
+```bash
+.venv/bin/python scripts/run_price_research.py --current
+```
+
+`--current`按XNYS和厂商下一个交易日零点的发布时间生成并冻结新配置，保留原股票池选择日期、规则、费用及历史回测分段。`--as-of`可指定不晚于现在、带时区的研究截止时点，须与`--current`一起使用。同一发布日生成稳定配置；周末和假日不提前取尚未发布的日线。该命令是手动/外部调度入口，不会自行开启后台任务。
+
+不同截止日取得完整复权历史，保持单一厂商调整版本；同一请求可复用缓存，不拼接不同复权版本。新截止日仍须完整覆盖全部标的和交易日。
+
 账户共享SQLite本地限额为7次/61秒、200次/UTC日，均低于Basic公开额度。每次请求在发送前预留；跨进程共享同一个quota文件。401、403、429、5xx和厂商业务错误停止本次采集，不改身份、不自动升级套餐。账户在其他应用中使用的额度仍可能导致源站限流。
 
 已取得的完整数据可完全离线重放：
@@ -46,6 +56,10 @@ TWELVE_DATA_API_KEY=你的个人免费密钥
 `runs/<run_id>/report.md`给出候选、现金比例、基准比较和成本压力；`report.json`保留完整分段指标、日净值、模拟成交、配置与数据指纹。`trades.csv`及 `equity.csv`便于后续核对。交易账本现金与成本一致性有独立回归验证。卖出成交腿的利润因子不是独立完整交易的统计；年化用252交易日，Sharpe假设无风险利率为0。
 
 认证后 `GET /research/price-only/latest`可查询最近一次完整研究。如果当前刷新正在采集或失败，则返回collecting/blocked并清空当前候选，不把旧结果重新发布为当前信号。报告缺失为awaiting_real_data，字节/报告指纹异常为503。
+
+当前任务使用输出目录级进程锁、唯一attempt、递增generation及开始/结束时间。第二个写入者返回busy和退出码3，不更改正在运行的任务。完整run文件在临时目录生成后一次性发布，最终attempt指针指向不可变报告及其字节摘要；`latest.json`保留兼容副本。旧格式报告仍可读取。
+
+新格式collecting任务在进程锁消失后显示interrupted。数据截止日落后于当前应发布的日线时，接口返回stale，当前selection/backtest为空，原研究位于historical_report。freshness是接口实时计算的元数据，不属于原始报告run_id指纹；核验原报告使用归档的report.json或historical_report。
 
 输出始终 `execution_allowed=false`，生产验收 `passed=false`。完成真实研究意味着取得上述个人来源完整数据、生成真实候选与真实历史价格模拟账本；离线合成测试、官方demo及生产库里的旧Mock快照均不能替代这一验收。收益为负或不优于基准时如实保留，不能降低门槛、重选股票或调参凑收益。
 
